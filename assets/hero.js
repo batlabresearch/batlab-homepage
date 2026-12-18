@@ -45,7 +45,7 @@
       const clock = hero.querySelector('.c-head');
       const gears = [...hero.querySelectorAll('.gear-b,.gear-m,.gear-s')];
       if (!clock || !gears.length) return;
-      const IN = 0.746, OUT = 0.906, RAMP = 0.04, BOOST = 1.5;
+      const IN = 0.721, OUT = 0.881, RAMP = 0.04, BOOST = 1.5;
       function tick() {
         const c = onScreen && clock.getAnimations()[0];
         if (c && c.currentTime != null) {

@@ -4,10 +4,101 @@
   const hero = document.querySelector('.lab-hero');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let onScreen = true; // 화면에서 벗어나면 그리기를 멈춥니다
+  const gearWin = { IN: 0.721, OUT: 0.881 }; // 신호가 톱니를 지나는 구간 (8초 주기 중 비율)
 
   if (hero) {
     // 움직임 줄이기 설정이면 SVG 애니메이션도 멈춤
     if (still) hero.querySelectorAll('.signal svg').forEach((svg) => svg.pauseAnimations && svg.pauseAnimations());
+
+    // 넓은 화면: 그림 크기는 그대로 두고 단계 사이 간격만 넓힘
+    (() => {
+      const sig = hero.querySelector('.signal');
+      const svg = sig && sig.querySelector('svg');
+      if (!svg) return;
+      const BASE_W = 1200, SCALE = 1160 / 1200, MAX_PX = 1800, SIDE = 40;
+      const BOX = [[20, 258], [284, 441], [478, 728], [799, 917], [983, 1151]]; // 기본 배치에서 각 단계의 좌우 끝
+      const GAPS = BOX.slice(1).map((b, i) => b[0] - BOX[i][1]);
+      const waves = [...svg.querySelectorAll('path.wave-glow, path.wave-base, path.wave-pulse')];
+      const D0 = waves[0].getAttribute('d');
+      const cut = (s) => { const i = D0.indexOf(s); if (i < 0) throw new Error('wave: ' + s); return i; };
+      const iChip = cut(' L312,150 V150'), iNN = cut(' H732 H732.0'), iLoop = cut(' C908,150');
+      const P0 = D0.slice(0, iChip);                       // 심전도
+      const P1 = D0.slice(iChip + ' L312,150'.length, iNN); // 칩 안의 계단 신호
+      const P3 = D0.slice(iNN + ' H732'.length, iLoop);     // 톱니 앞 PWM과 톱니 통과 구간
+      const shiftH = (seg, o) => seg.replace(/H(-?[\d.]+)/g, (m, x) => 'H' + (+x + o).toFixed(1));
+      const loop = (S, E) => { // 거의 직선 + 가운데 필기체 고리 하나
+        const c = (S + E) / 2 - 2, a = c - 12, f = (n) => n.toFixed(1);
+        return ` C${f(S + (a - S) * 0.35)},150 ${f(S + (a - S) * 0.7)},149.2 ${f(a)},145.6`
+          + ` C${f(c - 1)},142.2 ${f(c + 11)},140 ${f(c + 11)},134 C${f(c + 11)},128 ${f(c + 6)},124 ${f(c)},124`
+          + ` C${f(c - 7)},124 ${f(c - 11)},129 ${f(c - 11)},134 C${f(c - 11)},142 ${f(c - 5)},148 ${f(c + 4)},149.4`
+          + ` C${f(c + 16)},151 ${f(E - 14)},150 ${f(E)},150`;
+      };
+      const build = (o) => `${P0} L${(312 + o[1]).toFixed(1)},150${shiftH(P1, o[1])} H${(732 + o[3]).toFixed(1)}${shiftH(P3, o[3])}${loop(894 + o[3], 994 + o[4])}`;
+      // 남는 폭을 가장 좁은 간격부터 채워 간격을 고르게
+      const spread = (g, E) => {
+        const out = g.slice(); let rem = E;
+        while (rem > 0.01) {
+          const lo = Math.min(...out), idx = out.map((v, i) => (v <= lo + 1e-6 ? i : -1)).filter((i) => i >= 0);
+          const next = Math.min(...out.filter((v) => v > lo + 1e-6));
+          const need = (next - lo) * idx.length;
+          if (!isFinite(next) || need >= rem) { idx.forEach((i) => { out[i] += rem / idx.length; }); rem = 0; }
+          else { idx.forEach((i) => { out[i] = next; }); rem -= need; }
+        }
+        return out;
+      };
+      // 신호가 각 단계에 닿는 지점 (경로 길이를 1000으로 본 값)
+      const probe = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      probe.style.visibility = 'hidden';
+      svg.appendChild(probe);
+      const arrive = (d, xs) => {
+        probe.setAttribute('d', d);
+        const T = probe.getTotalLength();
+        return xs.map((x) => { let lo = 0, hi = T; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (probe.getPointAtLength(m).x < x) lo = m; else hi = m; } return (1000 * lo) / T; });
+      };
+      const base = arrive(D0, [360, 613, 855]);
+      const delay0 = new Map();
+      const nudge = (els, dt) => els.forEach((el) => {
+        if (!delay0.has(el)) delay0.set(el, parseFloat(getComputedStyle(el).animationDelay) || 0);
+        el.style.animationDelay = `${(delay0.get(el) + dt).toFixed(3)}s`;
+      });
+      const parts = {
+        chip: [...svg.querySelectorAll('.chip-lit, circle[data-st="1"]')],
+        nn: [...svg.querySelectorAll('.nn-lit, .nn-lit-node, circle[data-st="2"]')],
+        gear: [...svg.querySelectorAll('.mech-lit, circle[data-st="3"]')],
+      };
+      let lastV = 0;
+      function layout() {
+        const parentW = sig.parentElement.clientWidth - 40; // .lh-in 안쪽 폭
+        const avail = Math.max(0, Math.min(MAX_PX, hero.clientWidth - SIDE));
+        const wide = avail > parentW;
+        sig.style.width = wide ? `${avail}px` : '';
+        sig.style.marginLeft = wide ? `${(parentW - avail) / 2}px` : '';
+        const px = wide ? avail : sig.clientWidth;
+        const V = Math.max(BASE_W, px / SCALE);
+        if (Math.abs(V - lastV) < 1) return;
+        lastV = V;
+        const g = spread(GAPS, V - BASE_W);
+        const o = [0]; g.forEach((v, i) => o.push(o[i] + v - GAPS[i]));
+        svg.setAttribute('viewBox', `0 0 ${V.toFixed(1)} 260`);
+        svg.querySelectorAll('g[data-st]').forEach((el) => el.setAttribute('transform', `translate(${o[+el.dataset.st].toFixed(1)},0)`));
+        svg.querySelectorAll('circle[data-x]').forEach((el) => {
+          const x = +el.dataset.x + o[+el.dataset.st];
+          el.setAttribute('cx', x.toFixed(1));
+          el.style.transformOrigin = `${x.toFixed(1)}px ${el.getAttribute('cy')}px`;
+        });
+        const st = o.map((v, i) => i); // 단계 이름은 같은 순서
+        sig.querySelectorAll('.stage[data-x]').forEach((el, i) => { el.style.left = `${(((+el.dataset.x + o[st[i]]) / V) * 100).toFixed(2)}%`; });
+        const d = build(o);
+        waves.forEach((w) => w.setAttribute('d', d));
+        // 길이가 바뀐 만큼 깜빡임 시점을 다시 맞춤
+        const now = arrive(d, [360 + o[1], 613 + o[2], 855 + o[3]]);
+        const dt = now.map((v, i) => ((v - base[i]) / 1000) * 8);
+        nudge(parts.chip, dt[0]); nudge(parts.nn, dt[1]); nudge(parts.gear, dt[2]);
+        gearWin.IN = 0.721 + dt[2] / 8; gearWin.OUT = 0.881 + dt[2] / 8;
+      }
+      layout();
+      new ResizeObserver(layout).observe(hero);
+    })();
 
     // 신경망: 매번 다른 경로의 2/9~1/3 연결선이 켜짐
     (() => {
@@ -45,11 +136,12 @@
       const clock = hero.querySelector('.c-head');
       const gears = [...hero.querySelectorAll('.gear-b,.gear-m,.gear-s')];
       if (!clock || !gears.length) return;
-      const IN = 0.721, OUT = 0.881, RAMP = 0.04, BOOST = 1.5;
+      const RAMP = 0.04, BOOST = 1.5;
       function tick() {
         const c = onScreen && clock.getAnimations()[0];
         if (c && c.currentTime != null) {
           const f = (c.currentTime % 8000) / 8000;
+          const { IN, OUT } = gearWin;
           let w = 0;
           if (f > IN - RAMP && f < OUT + RAMP) w = Math.max(0, Math.min(1, (f - (IN - RAMP)) / RAMP, ((OUT + RAMP) - f) / RAMP));
           w = w * w * (3 - 2 * w);
@@ -104,6 +196,20 @@
           const x = Math.random() * W, y = Math.random() * H;
           if (Math.random() < density(Z, x, y)) {
             pts.push({ x, y, hx: x, hy: y, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, hub: Math.random() < 0.12 });
+          }
+        }
+        // 제목 바로 아래에도 작은 연결망 몇 개
+        const h = Z.text[0], sg = Z.avoid[0];
+        if (h && sg) {
+          const y0 = h.y1 + 10, y1 = Math.min(h.y1 + 64, sg.y0 - 20);
+          if (y1 > y0) for (const fx of [0.14, 0.5, 0.82]) {
+            const cx = h.x0 + (h.x1 - h.x0) * fx + (Math.random() - 0.5) * 60;
+            const cy = y0 + Math.random() * (y1 - y0);
+            const n = 3 + Math.floor(Math.random() * 2);
+            for (let k = 0; k < n; k++) {
+              const x = cx + (Math.random() - 0.5) * 120, y = Math.max(y0, Math.min(y1, cy + (Math.random() - 0.5) * 40));
+              pts.push({ x, y, hx: x, hy: y, vx: 0, vy: 0, hub: k === 0 });
+            }
           }
         }
       }

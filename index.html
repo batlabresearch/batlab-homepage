@@ -38,6 +38,7 @@
         </filter>
       </defs>
 
+      <g data-st="0">
       <!-- 01 생체신호 : 환자 모니터 -->
       <g>
         <defs>
@@ -59,6 +60,9 @@
         <g class="bio-lit" fill="none" stroke="#0897C2" stroke-width="1.6" stroke-linejoin="round" filter="url(#glow)"><path d="M56,204 C62,204 64,190 68,190 C72,190 74,197 77,197 C79,197 80,195 82,195 C85,195 88,204 94,204 M94,204 C100,204 102,190 106,190 C110,190 112,197 115,197 C117,197 118,195 120,195 C123,195 126,204 132,204 M132,204 C138,204 140,190 144,190 C148,190 150,197 153,197 C155,197 156,195 158,195 C161,195 164,204 170,204 M170,204 C176,204 178,190 182,190 C186,190 188,197 191,197 C193,197 194,195 196,195 C199,195 202,204 208,204 M208,204 C214,204 216,190 220,190 C224,190 226,197 229,197 C231,197 232,195 234,195 C237,195 240,204 246,204"/><path d="M30,64 C24,59.5 24.5,55.5 27.2,55.2 C28.6,55 29.5,56 30,57 C30.5,56 31.4,55 32.8,55.2 C35.5,55.5 36,59.5 30,64 Z" stroke="#0FA396"/></g>
       </g>
 
+      </g>
+
+      <g data-st="1">
       <!-- 02 의료기기 제작: 칩 부분을 키워 위아래 선을 심전도 화면(y 52~212)에 맞춤 -->
       <g transform="translate(363,52) scale(1.0596) translate(-363,-69)">
       <!-- 02 의료기기 제작 : PCB 기판 -->
@@ -99,6 +103,9 @@
 
       </g>
 
+      </g>
+
+      <g data-st="2">
       <!-- 03 딥러닝·AI : 입력 텐서 → 5층 신경망 → 출력 확률 -->
       <g>
         <g fill="#F2F8FE" stroke="#3B82C4" stroke-width="1.3">
@@ -127,6 +134,9 @@
         <polyline class="draw" pathLength="100" points="564.0,73.0 565.9,75.3 567.8,75.5 569.7,76.1 571.6,78.1 573.5,79.2 575.4,78.9 577.3,79.7 579.2,81.2 581.1,81.4 583.0,81.1 584.9,81.9 586.8,82.9 588.7,82.6 590.6,82.5 592.5,83.4 594.4,83.8 596.3,83.4 598.2,83.5 600.1,84.2 602.0,84.2 603.9,83.9 605.8,84.2 607.7,84.6 609.6,84.4 611.5,84.2 613.4,84.6 615.3,84.8 617.2,84.5 619.1,84.5 621.0,84.9 622.9,84.9 624.8,84.6 626.7,84.7 628.6,85.0 630.5,84.9 632.4,84.7 634.3,84.9 636.2,85.0 638.1,84.9" fill="none" stroke="#2F80ED" stroke-width="1.2" stroke-linejoin="round"/>
       </g>
 
+      </g>
+
+      <g data-st="3">
       <!-- 04 기계공학: 오른쪽으로 10 옮김 -->
       <g transform="translate(10,0)">
       <!-- 04 기계공학 : 맞물린 기어열 + 도면 요소 -->
@@ -170,6 +180,9 @@
 
       </g>
 
+      </g>
+
+      <g data-st="4">
       <!-- 05 빅데이터·LLM: 왼쪽으로 27 옮김 -->
       <g transform="translate(-27,0)">
       <!-- 05 빅데이터 · LLM : 데이터 소스 → 채팅창 (라인아트) -->
@@ -235,6 +248,8 @@
 
       </g>
 
+      </g>
+
       <!-- 신호 경로 : 생체신호 → 의료기기 → 신경망 → 기어 → 빅데이터·LLM -->
       <!-- 상시 미세 효과 (큰 펄스와 별개) -->
       <g>
@@ -245,20 +260,20 @@
             <stop offset="1" stop-color="#0FA396" stop-opacity=".5"/>
           </linearGradient>
         </defs>
-        <g class="amb">
+        <g data-st="0" data-st-amb><g class="amb">
           <rect class="sweep" x="20" y="72" width="16" height="110" fill="url(#sweepGrad)"/>
           <path class="mini" pathLength="100" d="M56,204 C62,204 64,190 68,190 C72,190 74,197 77,197 C79,197 80,195 82,195 C85,195 88,204 94,204 C100,204 102,190 106,190 C110,190 112,197 115,197 C117,197 118,195 120,195 C123,195 126,204 132,204 C138,204 140,190 144,190 C148,190 150,197 153,197 C155,197 156,195 158,195 C161,195 164,204 170,204 C176,204 178,190 182,190 C186,190 188,197 191,197 C193,197 194,195 196,195 C199,195 202,204 208,204 C214,204 216,190 220,190 C224,190 226,197 229,197 C231,197 232,195 234,195 C237,195 240,204 246,204" stroke="#0897C2"/>
-        </g>
-        <g class="amb" transform="translate(363,52) scale(1.0596) translate(-363,-69)">
+        </g></g>
+        <g data-st="1" data-st-amb><g class="amb" transform="translate(363,52) scale(1.0596) translate(-363,-69)">
           <g fill="none" stroke="#0FA3B8" stroke-width="1.6" stroke-linecap="round"><path class="bus" pathLength="100" d="M312,106 V96" style="animation-delay:0.00s"/><path class="bus" pathLength="100" d="M331,106 V96" style="animation-delay:0.37s"/><path class="bus" pathLength="100" d="M350,106 V96" style="animation-delay:0.74s"/><path class="bus" pathLength="100" d="M369,106 V96" style="animation-delay:1.11s"/><path class="bus" pathLength="100" d="M388,106 V96" style="animation-delay:1.48s"/><path class="bus" pathLength="100" d="M312,194 V209.8" style="animation-delay:0.20s;animation-duration:1.9s"/><path class="bus" pathLength="100" d="M331,194 V209.8" style="animation-delay:0.49s;animation-duration:1.9s"/><path class="bus" pathLength="100" d="M350,194 V209.8" style="animation-delay:0.78s;animation-duration:1.9s"/><path class="bus" pathLength="100" d="M369,194 V209.8" style="animation-delay:1.07s;animation-duration:1.9s"/><path class="bus" pathLength="100" d="M388,194 V209.8" style="animation-delay:1.36s;animation-duration:1.9s"/><path class="bus" pathLength="100" d="M407,194 V209.8" style="animation-delay:1.65s;animation-duration:1.9s"/></g>
           <g fill="none" stroke="#0FA3B8" stroke-width="1.4" filter="url(#glow)"><g class="cmp" style="animation-delay:0.00s"><rect x="304" y="85" width="16" height="11" rx="5.5"/></g><g class="cmp" style="animation-delay:1.05s"><rect x="366" y="85" width="6" height="11" rx="1"/></g><g class="cmp" style="animation-delay:2.10s"><rect x="328" y="85" width="6" height="11" rx="1"/></g><g class="cmp" style="animation-delay:3.15s"><rect x="385" y="85" width="6" height="11" rx="1"/></g><g class="cmp" style="animation-delay:4.20s"><rect x="347" y="85" width="6" height="11" rx="1"/></g></g><g fill="#0FA3B8" stroke="#0FA3B8" stroke-width="1" filter="url(#glow)"><circle class="pad" cx="350" cy="212" r="2.2" style="animation-delay:0.00s"/><circle class="pad" cx="407" cy="212" r="2.2" style="animation-delay:1.10s"/><circle class="pad" cx="312" cy="212" r="2.2" style="animation-delay:2.20s"/><circle class="pad" cx="369" cy="212" r="2.2" style="animation-delay:3.30s"/><circle class="pad" cx="331" cy="212" r="2.2" style="animation-delay:4.40s"/><circle class="pad" cx="388" cy="212" r="2.2" style="animation-delay:5.50s"/></g><circle class="pin1" cx="320" cy="161" r="2.2" fill="none" stroke="#0FA3B8" stroke-width="1.3" filter="url(#glow)"/>
-        </g>
-        <g class="amb">
+        </g></g>
+        <g data-st="2" data-st-amb><g class="amb">
           <g fill="none" stroke="#2F80ED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"><polyline class="fire" pathLength="100" points="508,150 534,114 574,102 614,126 654,138 692,126" style="animation-delay:0.00s"/><polyline class="fire" pathLength="100" points="508,150 534,186 574,174 614,198 654,162 692,174" style="animation-delay:1.10s"/><polyline class="fire" pathLength="100" points="508,150 534,138 574,150 614,102 654,114 692,126" style="animation-delay:2.20s"/><polyline class="fire" pathLength="100" points="508,150 534,162 574,198 614,150 654,186 692,150" style="animation-delay:3.30s"/><polyline class="fire" pathLength="100" points="508,150 534,114 574,126 614,174 654,162 692,174" style="animation-delay:4.40s"/><polyline class="fire" pathLength="100" points="508,150 534,138 574,102 614,150 654,138 692,150" style="animation-delay:5.50s"/></g>
           <g fill="#FFFFFF" stroke="#2F80ED" stroke-width="1.6"><circle class="ntw" cx="574" cy="126" r="5" style="animation-delay:0.00s"/><circle class="ntw" cx="614" cy="174" r="5" style="animation-delay:0.82s"/><circle class="ntw" cx="534" cy="186" r="5" style="animation-delay:1.64s"/><circle class="ntw" cx="654" cy="114" r="5" style="animation-delay:2.46s"/><circle class="ntw" cx="614" cy="102" r="5" style="animation-delay:3.28s"/><circle class="ntw" cx="574" cy="198" r="5" style="animation-delay:4.10s"/><circle class="ntw" cx="692" cy="126" r="5" style="animation-delay:4.92s"/><circle class="ntw" cx="534" cy="138" r="5" style="animation-delay:5.74s"/></g>
-        </g>
+        </g></g>
       </g>
-      <g><circle class="ripple" cx="360" cy="138" r="16" stroke="#0FA3B8" style="transform-origin:360px 138px;animation-name:rpChip"/><circle class="ripple" cx="360" cy="138" r="16" stroke="#0FA3B8" style="transform-origin:360px 138px;animation-name:rpChip;animation-delay:.31s"/><circle class="ripple" cx="613" cy="150" r="16" stroke="#2F80ED" style="transform-origin:613px 150px;animation-name:rpNN"/><circle class="ripple" cx="613" cy="150" r="16" stroke="#2F80ED" style="transform-origin:613px 150px;animation-name:rpNN;animation-delay:.31s"/><circle class="ripple" cx="855" cy="150" r="16" stroke="#4F6AD6" style="transform-origin:855px 150px;animation-name:rpMech"/><circle class="ripple" cx="855" cy="150" r="16" stroke="#4F6AD6" style="transform-origin:855px 150px;animation-name:rpMech;animation-delay:.31s"/><circle class="ripple" cx="994" cy="150" r="16" stroke="#5B45E6" style="transform-origin:994px 150px;animation-name:rpDB"/><circle class="ripple" cx="994" cy="150" r="16" stroke="#5B45E6" style="transform-origin:994px 150px;animation-name:rpDB;animation-delay:.31s"/></g>
+      <g><circle class="ripple" data-st="1" data-x="360" cx="360" cy="138" r="16" stroke="#0FA3B8" style="transform-origin:360px 138px;animation-name:rpChip"/><circle class="ripple" data-st="1" data-x="360" cx="360" cy="138" r="16" stroke="#0FA3B8" style="transform-origin:360px 138px;animation-name:rpChip;animation-delay:.31s"/><circle class="ripple" data-st="2" data-x="613" cx="613" cy="150" r="16" stroke="#2F80ED" style="transform-origin:613px 150px;animation-name:rpNN"/><circle class="ripple" data-st="2" data-x="613" cx="613" cy="150" r="16" stroke="#2F80ED" style="transform-origin:613px 150px;animation-name:rpNN;animation-delay:.31s"/><circle class="ripple" data-st="3" data-x="855" cx="855" cy="150" r="16" stroke="#4F6AD6" style="transform-origin:855px 150px;animation-name:rpMech"/><circle class="ripple" data-st="3" data-x="855" cx="855" cy="150" r="16" stroke="#4F6AD6" style="transform-origin:855px 150px;animation-name:rpMech;animation-delay:.31s"/><circle class="ripple" data-st="4" data-x="994" cx="994" cy="150" r="16" stroke="#5B45E6" style="transform-origin:994px 150px;animation-name:rpDB"/><circle class="ripple" data-st="4" data-x="994" cx="994" cy="150" r="16" stroke="#5B45E6" style="transform-origin:994px 150px;animation-name:rpDB;animation-delay:.31s"/></g>
       <path class="wave-glow" d="M0,150 L24,150 L30,150 C34,150 35,143 38,143 C41,143 42,150 46,150 L54,150 L57,153.5 L61.5,78 L66,166 L69,149 C72,148.5 76,148 79,147.5 C84,146 88,137 93,137 C99,137 104,148 110,150 C114,150 115,147.5 117.5,147.5 C120,147.5 121,150 124,150 L146,150 L152,150 C156,150 157,143 160,143 C163,143 164,150 168,150 L176,150 L179,153.5 L183.5,84 L188,166 L191,149 C194,148.5 198,148 201,147.5 C206,146 210,138 215,138 C221,138 226,148 232,150 C236,150 237,147.5 239.5,147.5 C242,147.5 243,150 246,150 L312,150 V150 H319 V146 H326 V144 H333 V142 H340 V144 H347 V146 H354 V150 H361 V154 H368 V156 H375 V158 H382 V156 H389 V154 H396 V150 H403 V145 H409 V150 H415 V145 H421 V145 H427 V150 H433 V150 H439 V145 H445 V150 H451 V145 H457 V145 H463 V150 H469 V145 H475 V150 H732 H732.0 V142 H734.1 V150 H742.6 V142 H746.3 V150 H753.1 V142 H758.4 V150 H763.7 V142 H770.6 V150 H774.3 V142 H782.7 V150 H784.9 V142 H791.7 V150 H795.4 V142 H800.7 V150 H894 C908,150 922,149.2 934,145.6 C945,142.2 957,140 957,134 C957,128 952,124 946,124 C939,124 935,129 935,134 C935,142 941,148 950,149.4 C962,151 980,150 994,150"/>
       <path class="wave-base" d="M0,150 L24,150 L30,150 C34,150 35,143 38,143 C41,143 42,150 46,150 L54,150 L57,153.5 L61.5,78 L66,166 L69,149 C72,148.5 76,148 79,147.5 C84,146 88,137 93,137 C99,137 104,148 110,150 C114,150 115,147.5 117.5,147.5 C120,147.5 121,150 124,150 L146,150 L152,150 C156,150 157,143 160,143 C163,143 164,150 168,150 L176,150 L179,153.5 L183.5,84 L188,166 L191,149 C194,148.5 198,148 201,147.5 C206,146 210,138 215,138 C221,138 226,148 232,150 C236,150 237,147.5 239.5,147.5 C242,147.5 243,150 246,150 L312,150 V150 H319 V146 H326 V144 H333 V142 H340 V144 H347 V146 H354 V150 H361 V154 H368 V156 H375 V158 H382 V156 H389 V154 H396 V150 H403 V145 H409 V150 H415 V145 H421 V145 H427 V150 H433 V150 H439 V145 H445 V150 H451 V145 H457 V145 H463 V150 H469 V145 H475 V150 H732 H732.0 V142 H734.1 V150 H742.6 V142 H746.3 V150 H753.1 V142 H758.4 V150 H763.7 V142 H770.6 V150 H774.3 V142 H782.7 V150 H784.9 V142 H791.7 V150 H795.4 V142 H800.7 V150 H894 C908,150 922,149.2 934,145.6 C945,142.2 957,140 957,134 C957,128 952,124 946,124 C939,124 935,129 935,134 C935,142 941,148 950,149.4 C962,151 980,150 994,150"/>
       <path class="wave-pulse c-tail comet" pathLength="1000" d="M0,150 L24,150 L30,150 C34,150 35,143 38,143 C41,143 42,150 46,150 L54,150 L57,153.5 L61.5,78 L66,166 L69,149 C72,148.5 76,148 79,147.5 C84,146 88,137 93,137 C99,137 104,148 110,150 C114,150 115,147.5 117.5,147.5 C120,147.5 121,150 124,150 L146,150 L152,150 C156,150 157,143 160,143 C163,143 164,150 168,150 L176,150 L179,153.5 L183.5,84 L188,166 L191,149 C194,148.5 198,148 201,147.5 C206,146 210,138 215,138 C221,138 226,148 232,150 C236,150 237,147.5 239.5,147.5 C242,147.5 243,150 246,150 L312,150 V150 H319 V146 H326 V144 H333 V142 H340 V144 H347 V146 H354 V150 H361 V154 H368 V156 H375 V158 H382 V156 H389 V154 H396 V150 H403 V145 H409 V150 H415 V145 H421 V145 H427 V150 H433 V150 H439 V145 H445 V150 H451 V145 H457 V145 H463 V150 H469 V145 H475 V150 H732 H732.0 V142 H734.1 V150 H742.6 V142 H746.3 V150 H753.1 V142 H758.4 V150 H763.7 V142 H770.6 V150 H774.3 V142 H782.7 V150 H784.9 V142 H791.7 V150 H795.4 V142 H800.7 V150 H894 C908,150 922,149.2 934,145.6 C945,142.2 957,140 957,134 C957,128 952,124 946,124 C939,124 935,129 935,134 C935,142 941,148 950,149.4 C962,151 980,150 994,150"/>
@@ -269,11 +284,11 @@
       <path class="wave-pulse c-head comet" pathLength="1000" d="M0,150 L24,150 L30,150 C34,150 35,143 38,143 C41,143 42,150 46,150 L54,150 L57,153.5 L61.5,78 L66,166 L69,149 C72,148.5 76,148 79,147.5 C84,146 88,137 93,137 C99,137 104,148 110,150 C114,150 115,147.5 117.5,147.5 C120,147.5 121,150 124,150 L146,150 L152,150 C156,150 157,143 160,143 C163,143 164,150 168,150 L176,150 L179,153.5 L183.5,84 L188,166 L191,149 C194,148.5 198,148 201,147.5 C206,146 210,138 215,138 C221,138 226,148 232,150 C236,150 237,147.5 239.5,147.5 C242,147.5 243,150 246,150 L312,150 V150 H319 V146 H326 V144 H333 V142 H340 V144 H347 V146 H354 V150 H361 V154 H368 V156 H375 V158 H382 V156 H389 V154 H396 V150 H403 V145 H409 V150 H415 V145 H421 V145 H427 V150 H433 V150 H439 V145 H445 V150 H451 V145 H457 V145 H463 V150 H469 V145 H475 V150 H732 H732.0 V142 H734.1 V150 H742.6 V142 H746.3 V150 H753.1 V142 H758.4 V150 H763.7 V142 H770.6 V150 H774.3 V142 H782.7 V150 H784.9 V142 H791.7 V150 H795.4 V142 H800.7 V150 H894 C908,150 922,149.2 934,145.6 C945,142.2 957,140 957,134 C957,128 952,124 946,124 C939,124 935,129 935,134 C935,142 941,148 950,149.4 C962,151 980,150 994,150"/>
     </svg>
     <div class="stages">
-      <span class="stage" style="left:11.6%"><i></i>BIOSIGNAL</span>
-      <span class="stage" style="left:30%"><i></i>MEDICAL DEVICE</span>
-      <span class="stage" style="left:50.2%"><i></i>DEEP LEARNING · AI</span>
-      <span class="stage" style="left:71.25%"><i></i>MECHANICAL ENG.</span>
-      <span class="stage" style="left:88.55%"><i></i>BIG DATA · AGENTIC AI</span>
+      <span class="stage" data-x="139.2" style="left:11.6%"><i></i>BIOSIGNAL</span>
+      <span class="stage" data-x="360" style="left:30%"><i></i>MEDICAL DEVICE</span>
+      <span class="stage" data-x="602.4" style="left:50.2%"><i></i>DEEP LEARNING · AI</span>
+      <span class="stage" data-x="855" style="left:71.25%"><i></i>MECHANICAL ENG.</span>
+      <span class="stage" data-x="1062.6" style="left:88.55%"><i></i>BIG DATA · AGENTIC AI</span>
     </div>
   </div>
   </div>

@@ -15,7 +15,7 @@
       const sig = hero.querySelector('.signal');
       const svg = sig && sig.querySelector('svg');
       if (!svg) return;
-      const BASE_W = 1200, SCALE = 1160 / 1200, MAX_PX = 1800, SIDE = 40;
+      const BASE_W = 1200, SCALE = 1160 / 1200, MAX_PX = 1800, SIDE = 40, GAP_K = 0.8; // GAP_K: 넓힌 간격의 비율
       const BOX = [[20, 258], [284, 441], [478, 728], [799, 917], [983, 1151]]; // 기본 배치에서 각 단계의 좌우 끝
       const GAPS = BOX.slice(1).map((b, i) => b[0] - BOX[i][1]);
       const waves = [...svg.querySelectorAll('path.wave-glow, path.wave-base, path.wave-pulse')];
@@ -71,13 +71,16 @@
         const parentW = sig.parentElement.clientWidth - 40; // .lh-in 안쪽 폭
         const avail = Math.max(0, Math.min(MAX_PX, hero.clientWidth - SIDE));
         const wide = avail > parentW;
-        sig.style.width = wide ? `${avail}px` : '';
-        sig.style.marginLeft = wide ? `${(parentW - avail) / 2}px` : '';
         const px = wide ? avail : sig.clientWidth;
-        const V = Math.max(BASE_W, px / SCALE);
+        const V0 = Math.max(BASE_W, px / SCALE);
+        // 넓힌 간격을 20% 줄이되, 원래 디자인 간격보다 좁아지지는 않게
+        const g = spread(GAPS, V0 - BASE_W).map((v, i) => Math.max(GAPS[i], v * GAP_K));
+        const V = BASE_W + g.reduce((a, v, i) => a + v - GAPS[i], 0);
+        const w = V * SCALE;
+        sig.style.width = wide ? `${w.toFixed(1)}px` : '';
+        sig.style.marginLeft = wide ? `${((parentW - w) / 2).toFixed(1)}px` : '';
         if (Math.abs(V - lastV) < 1) return;
         lastV = V;
-        const g = spread(GAPS, V - BASE_W);
         const o = [0]; g.forEach((v, i) => o.push(o[i] + v - GAPS[i]));
         svg.setAttribute('viewBox', `0 0 ${V.toFixed(1)} 260`);
         svg.querySelectorAll('g[data-st]').forEach((el) => el.setAttribute('transform', `translate(${o[+el.dataset.st].toFixed(1)},0)`));

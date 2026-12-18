@@ -1,0 +1,9 @@
+[
+  { "name": "김연구", "name_en": "Yeongu Kim", "role": "박사후연구원", "affiliation": "", "photo": "", "email": "", "interests": "음성 데이터 분석, 치매 조기 선별", "note": "" },
+  { "name": "이데이터", "name_en": "Data Lee", "role": "박사과정", "affiliation": "", "photo": "", "email": "", "interests": "의료 데이터 라벨링, 머신러닝", "note": "" },
+  { "name": "박모델", "name_en": "Model Park", "role": "석사과정", "affiliation": "", "photo": "", "email": "", "interests": "생성형 AI를 활용한 연구 방법론", "note": "" },
+  { "name": "최기기", "name_en": "Gigi Choi", "role": "연구원", "affiliation": "", "photo": "", "email": "", "interests": "휴대형 근력 측정 장비, 임상 검증", "note": "" },
+  { "name": "한전문", "name_en": "Jeonmun Han", "role": "전문위원", "affiliation": "(예시) ○○대학교병원 신경과", "photo": "", "email": "", "interests": "치매 진단, 임상 자문", "note": "" },
+  { "name": "윤인턴", "name_en": "Intern Yoon", "role": "인턴", "affiliation": "(예시) ○○대학교 의과대학 본과 2학년", "photo": "", "email": "", "interests": "", "note": "2026년 여름 인턴" },
+  { "name": "정졸업", "name_en": "Joleop Jung", "role": "졸업생", "affiliation": "", "photo": "", "email": "", "interests": "", "note": "석사 졸업, 현재 ○○병원 연구원" }
+]

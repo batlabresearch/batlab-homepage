@@ -1,0 +1,14 @@
+{
+  "name": "BAT Lab",
+  "name_ko": "BAT 연구실",
+  "full_name": "Biomedical Applied Technology Lab",
+  "intro": "BAT Lab은 서울대학교 의과대학을 기반으로 의료 데이터, 의료기기, 인공지능을 함께 다루는 연구실입니다.\n\n음성과 생체 신호처럼 병원 안팎에서 얻는 데이터를 모으고, 그 데이터로 진단과 재활에 쓸 수 있는 도구를 만듭니다. 연구 과정 전반에 AI를 바르게 활용하는 방법도 함께 연구하고 가르칩니다.",
+  "affiliation": "서울대학교 의과대학",
+  "address": "서울특별시 종로구 대학로 103",
+  "email": "wndsblues@snu.ac.kr",
+  "phone": "",
+  "directions": "(예시) 지하철 4호선 혜화역에서 걸어서 약 10분",
+  "map_url": "",
+  "admin_url": "https://app.pagescms.org",
+  "notice": ""
+}

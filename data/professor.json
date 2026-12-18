@@ -1,0 +1,25 @@
+{
+  "name": "조민우",
+  "name_en": "Minwoo Cho",
+  "position": "서울대학교 의과대학 겸임교수",
+  "photo": "",
+  "email": "wndsblues@snu.ac.kr",
+  "office": "",
+  "bio": "의료 데이터와 인공지능을 연구에 바르게 활용하는 방법을 연구합니다. 임상, 신경과학, 실험 데이터를 바탕으로 연구를 이끌고 있으며, 의과대학 학생과 대학원생을 대상으로 연구에서의 AI 활용을 다루는 실습형 강의를 하고 있습니다.",
+  "education": [
+    { "period": "20XX", "content": "박사, ○○대학교 ○○학과 (예시)" },
+    { "period": "20XX", "content": "석사, ○○대학교 ○○학과 (예시)" },
+    { "period": "20XX", "content": "학사, ○○대학교 ○○학과 (예시)" }
+  ],
+  "career": [
+    { "period": "현재", "content": "서울대학교 의과대학 겸임교수" },
+    { "period": "현재", "content": "융합의학기술원 전주기의료기기지원센터 부실장" }
+  ],
+  "activities": [
+    { "period": "현재", "content": "보건복지부 국가생명윤리정책원 AI 특별심의위원" }
+  ],
+  "links": [
+    { "label": "Google Scholar", "url": "" },
+    { "label": "ORCID", "url": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {"type": "International Journal", "year": 2026, "title": "(Example) Speech features for early screening of mild cognitive impairment", "authors": "Kim Y, Lee D, Cho M", "venue": "Journal name", "detail": "12(3), 45-56", "link": ""},
+  {"type": "International Journal", "year": 2025, "title": "(Example) Reliability of a portable grip strength device", "authors": "Choi G, Cho M", "venue": "Journal name", "detail": "8(1), 1-10", "link": ""},
+  {"type": "Patent", "year": 2025, "title": "(예시) 휴대형 근력 측정 장치 및 그 방법", "authors": "조민우, 최기기", "venue": "대한민국 특허", "detail": "출원번호 10-2025-0000000 (출원)", "link": ""},
+  {"type": "Conference", "year": 2026, "title": "(Example) Voice data labeling platform for dementia research", "authors": "Lee D, Cho M", "venue": "Conference name (Poster)", "detail": "City, Country, 2026", "link": ""},
+  {"type": "Conference", "year": 2025, "title": "(예시) 생성형 AI를 활용한 의학 연구 가설 도출 교육 사례", "authors": "박모델, 조민우", "venue": "학회 이름 (구두 발표)", "detail": "서울, 2025년 11월", "link": ""}
+]

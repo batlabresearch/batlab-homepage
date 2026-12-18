@@ -1,0 +1,412 @@
+/* 첫 화면: 연구 흐름 그래픽
+   (lab_landing_bg2_plexus_focus.html에서 가져와 .lab-hero 안에서만 적용되도록 범위를 좁힘) */
+.lab-hero {
+  --text: #0F2440;
+  --mut: #4E6984;
+  --line: #BCD5E8;
+  --kr: 'IBM Plex Sans KR', "Pretendard Variable", Pretendard, sans-serif;
+  --en: 'Space Grotesk', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  position: relative; overflow: hidden;
+  color: var(--text); font-family: var(--kr); font-weight: 300; line-height: 1.7;
+  background:
+    radial-gradient(900px 600px at 12% -10%, rgba(255, 255, 255, .75), transparent 60%),
+    radial-gradient(1000px 700px at 95% 30%, rgba(110, 170, 240, .20), transparent 60%),
+    #E4F2FC;
+}
+.lab-hero ::selection { background: #2F80ED; color: #fff; }
+.lab-hero .plexus { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lab-hero .lh-in { position: relative; z-index: 1; padding-top: clamp(56px, 8vw, 104px); padding-bottom: 36px; }
+.lab-hero h1 { margin: 0; color: var(--text); font-family: var(--kr); }
+
+.lab-hero h1{
+    font-weight:700;
+    font-size:clamp(2.1rem, 5.2vw, 4rem);
+    line-height:1.28;
+    letter-spacing:-.015em;
+    max-width:19em;
+  }
+  .lab-hero h1 .grad{
+    background:linear-gradient(90deg,#0C2E6E 0%,#1F6FEB 55%,#0897C2 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  /* ---------- signature: signal wave ---------- */
+  .lab-hero .signal{margin-top:64px}
+  .lab-hero .signal svg{width:100%;height:auto;display:block;overflow:visible}
+  .lab-hero .wave-glow{fill:none;stroke:#8DB8E0;stroke-width:5;stroke-linejoin:round;opacity:.14}
+  .lab-hero .wave-base{fill:none;stroke:#A7C3DA;stroke-width:1.5;stroke-linejoin:round}
+  /* comet pulse: every layer shares the same leading edge (front = 1000·t + 95) */
+  .lab-hero .wave-pulse{fill:none;stroke:url(#waveGrad);stroke-linecap:round;stroke-linejoin:round;
+    animation-duration:8s;animation-timing-function:linear;animation-iteration-count:infinite}
+  .lab-hero .c-tail{stroke-width:3.8;opacity:.2;stroke-dasharray:120 880;animation-name:cTail}
+  .lab-hero .c-mid{stroke-width:2.8;opacity:.5;stroke-dasharray:60 940;animation-name:cMid;filter:url(#glow)}
+  .lab-hero .c-core{stroke-width:2.4;opacity:.95;stroke-dasharray:24 976;animation-name:cCore;filter:url(#glow)}
+  .lab-hero .c-halo{stroke-width:10;opacity:.35;stroke-dasharray:.5 999.5;animation-name:cHead;filter:url(#glow)}
+  .lab-hero .c-head{stroke:#FFFFFF;stroke-width:3.8;stroke-dasharray:.5 999.5;animation-name:cHead}
+  .lab-hero .wave-pulse.echo{stroke-width:1.6;opacity:.3;stroke-dasharray:60 940;animation-name:cMid;animation-delay:4s}
+  @keyframes cTail{from{stroke-dashoffset:1025}to{stroke-dashoffset:25}}
+  @keyframes cMid{from{stroke-dashoffset:965}to{stroke-dashoffset:-35}}
+  @keyframes cCore{from{stroke-dashoffset:929}to{stroke-dashoffset:-71}}
+  @keyframes cHead{from{stroke-dashoffset:905.5}to{stroke-dashoffset:-94.5}}
+  .lab-hero .ripple{fill:none;stroke-width:1.1;opacity:0;animation-duration:8s;animation-timing-function:ease-out;animation-iteration-count:infinite}
+  .lab-hero .beat{transform-origin:30px 59.5px;animation:heartbeat 8s linear infinite}
+  @media (prefers-reduced-motion: reduce){ .lab-hero .comet,.lab-hero .ripple{display:none} }
+
+  /* station decorations */
+  .lab-hero .deco{fill:none;stroke:#7E9EBA;stroke-width:1.6}
+  .lab-hero .deco.thick{stroke:#7E9EBA;stroke-width:6;stroke-linecap:round;fill:none}
+  .lab-hero .nn-edge line{stroke:#AFC8DD;stroke-width:1}
+  .lab-hero .node{fill:#F6FBFF}
+  .lab-hero .gear{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
+  .lab-hero .gear.small{animation:spin 10s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .lab-hero .blink{animation:blink 1.8s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+
+  /* BAT Lab wordmark effect: sweeping metallic gradient + soft glow */
+  .lab-hero .batlab{
+    font-family:var(--en);font-weight:700;letter-spacing:.01em;
+    background:linear-gradient(110deg,#1E3C7A 10%,#2F6FE0 34%,#BFD8FF 45%,#FFFFFF 50%,#BFD8FF 55%,#2F6FE0 66%,#1E3C7A 90%);
+    background-size:250% 100%;background-position:0 0;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 5s linear infinite;
+    filter:drop-shadow(0 0 1px rgba(30,60,122,.9)) drop-shadow(0 2px 8px rgba(47,111,224,.16));
+  }
+  @keyframes shine{to{background-position:-250% 0}}
+
+  /* neural net flash, synced to the 8s pulse cycle */
+  .lab-hero .nn-lit,.lab-hero .nn-lit-node{opacity:0;animation:nnflash 8s linear infinite}
+  .lab-hero .nn-lit-node.d2{animation-delay:.12s}
+  .lab-hero .nn-lit-node.d3{animation-delay:.24s}
+  @keyframes nnflash{
+    0%,45%{opacity:0}
+    52%{opacity:1}
+    64%{opacity:.8}
+    75%,100%{opacity:0}
+  }
+  .lab-hero .gear.mid{animation:spin 9.5s linear infinite reverse}
+
+  /* chip flash, synced to the 8s pulse cycle */
+  .lab-hero .chip-lit{opacity:0;animation:chipflash 8s linear infinite}
+  @keyframes chipflash{
+    0%,28%{opacity:0}
+    35%{opacity:1}
+    44%{opacity:.8}
+    55%,100%{opacity:0}
+  }
+
+  /* database flash when the pulse arrives (end of cycle) */
+  .lab-hero .db-lit{opacity:0;animation:dbflash 8s linear infinite}
+  @keyframes dbflash{
+    0%{opacity:.75}
+    9%{opacity:0}
+    40%{opacity:0}
+    46%{opacity:.2}
+    54%,88%{opacity:0}
+    94%{opacity:1}
+    100%{opacity:.75}
+  }
+  /* data bits streaming up from the database */
+  .lab-hero .bit{opacity:.6;transform-box:fill-box;animation:rise 2.4s linear infinite}
+  @keyframes rise{
+    0%{transform:translateY(0);opacity:0}
+    20%{opacity:1}
+    80%{opacity:.7}
+    100%{transform:translateY(-28px);opacity:0}
+  }
+
+  /* data globe: rotating meridians + twinkling nodes */
+  .lab-hero .mer{transform-box:fill-box;transform-origin:center;animation:meridian 9s linear infinite}
+  @keyframes meridian{
+    0%{transform:scaleX(1)}
+    12.5%{transform:scaleX(.92)}
+    25%{transform:scaleX(.71)}
+    37.5%{transform:scaleX(.38)}
+    50%{transform:scaleX(0)}
+    62.5%{transform:scaleX(-.38)}
+    75%{transform:scaleX(-.71)}
+    87.5%{transform:scaleX(-.92)}
+    100%{transform:scaleX(-1)}
+  }
+  .lab-hero .gnode{animation:twinkle 3s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+
+  /* globe + LLM extras */
+  .lab-hero .ring{animation:spin 48s linear infinite}
+  .lab-hero .attn{animation:flowdash 1.6s linear infinite}
+  .lab-hero .leader{animation:flowdash 1.2s linear infinite}
+  @keyframes flowdash{to{stroke-dashoffset:-12}}
+  .lab-hero .type{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);animation:typing 4.2s ease-out infinite}
+  .lab-hero .type.t2{animation-delay:.9s}
+  @keyframes typing{
+    0%{transform:scaleX(0);opacity:1}
+    30%{transform:scaleX(1);opacity:1}
+    82%{transform:scaleX(1);opacity:1}
+    100%{transform:scaleX(1);opacity:0}
+  }
+  .lab-hero .spark{transform-box:fill-box;transform-origin:center;animation:spark 2.6s ease-in-out infinite}
+  @keyframes spark{0%,100%{transform:scale(.8);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+
+  /* chat + data extras */
+  .lab-hero .grow{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:grow 4.2s ease-out infinite}
+  @keyframes grow{0%{transform:scaleY(0);opacity:1}25%{transform:scaleY(1)}85%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+  .lab-hero .draw{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 4.2s ease-out infinite}
+  @keyframes draw{0%{stroke-dashoffset:100;opacity:1}35%{stroke-dashoffset:0}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+  .lab-hero .cin{opacity:0;animation:cin 4.2s ease-out infinite}
+  @keyframes cin{0%{opacity:0}18%{opacity:1}85%{opacity:1}100%{opacity:0}}
+  .lab-hero .tw{animation:twinkle 3s ease-in-out infinite}
+  @media (prefers-reduced-motion: reduce){
+    .lab-hero .type,.lab-hero .grow{transform:none}
+    .lab-hero .cin{opacity:1}
+    .lab-hero .draw{stroke-dashoffset:0}
+  }
+
+  /* detailed stations */
+  .lab-hero .gear-b{transform-origin:845px 150px;animation:spin 16s linear infinite}
+  .lab-hero .gear-m{transform-origin:815.7px 113.2px;animation:spin 8.8s linear infinite reverse}
+  .lab-hero .gear-s{transform-origin:875.8px 120px;animation:spin 7.2s linear infinite reverse}
+  .lab-hero .radio{transform-origin:427px 80px;opacity:0;animation:radio 2.4s ease-out infinite}
+  @keyframes radio{0%{opacity:0;transform:scale(.6)}30%{opacity:.9}100%{opacity:0;transform:scale(1.25)}}
+  .lab-hero .growx{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);animation:growx 4.2s ease-out infinite}
+  @keyframes growx{0%{transform:scaleX(0);opacity:1}25%{transform:scaleX(1)}85%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+  .lab-hero .bio-lit{opacity:0;animation:bioflash 8s linear infinite}
+  .lab-hero .mech-lit{opacity:0;animation:mechflash 8s linear infinite}
+  @media (prefers-reduced-motion: reduce){ .lab-hero .growx{transform:none} .lab-hero .radio{opacity:.6} }
+
+  @keyframes bioflash{
+    0%{opacity:.5}
+    3%{opacity:1}
+    10%,29%{opacity:.45}
+    40%,97%{opacity:0}
+    100%{opacity:.5}
+  }
+  @keyframes mechflash{
+    0%,70%{opacity:0}
+    77%{opacity:1}
+    83%{opacity:.8}
+    94%,100%{opacity:0}
+  }
+  @keyframes rpChip{
+    0%,36.9%{transform:scale(.5);opacity:0}
+    37.9%{opacity:.7}
+    51.9%{transform:scale(3);opacity:0}
+    100%{transform:scale(3);opacity:0}
+  }
+  @keyframes rpNN{
+    0%,56.9%{transform:scale(.5);opacity:0}
+    57.9%{opacity:.7}
+    71.9%{transform:scale(3);opacity:0}
+    100%{transform:scale(3);opacity:0}
+  }
+  @keyframes rpMech{
+    0%,78.6%{transform:scale(.5);opacity:0}
+    79.6%{opacity:.7}
+    93.6%{transform:scale(3);opacity:0}
+    100%{transform:scale(3);opacity:0}
+  }
+  @keyframes rpDB{
+    0%,90.5%{transform:scale(.5);opacity:0}
+    91.5%{opacity:.7}
+    99.5%{transform:scale(3);opacity:0}
+    100%{transform:scale(3);opacity:0}
+  }
+  @keyframes heartbeat{
+    0%{transform:scale(1.35)}
+    3%,17.9%{transform:scale(1)}
+    19.6%{transform:scale(1.4)}
+    22.4%,98.6%{transform:scale(1)}
+    100%{transform:scale(1.35)}
+  }
+  /* ambient micro-effects (independent of the main pulse) */
+  .lab-hero .sweep{opacity:0;animation:sweep 8s linear infinite}
+  @keyframes sweep{0%,44%{transform:translateX(0);opacity:0}46%{opacity:1}86%{opacity:1}88%{transform:translateX(224px);opacity:0}100%{transform:translateX(224px);opacity:0}}
+  .lab-hero .mini{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:3 200;filter:url(#glow);animation:mini 2.8s linear infinite}
+  @keyframes mini{0%{stroke-dashoffset:3;opacity:0}6%{opacity:1}94%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+  .lab-hero .bus{stroke-dasharray:30 200;opacity:0;animation:bus 2.2s linear infinite}
+  @keyframes bus{0%{stroke-dashoffset:30;opacity:0}5%{opacity:1}40%{stroke-dashoffset:-100;opacity:1}45%,100%{stroke-dashoffset:-100;opacity:0}}
+  .lab-hero .led{animation:led 3.6s ease-in-out infinite}
+  @keyframes led{0%,100%{opacity:1}50%{opacity:.2}}
+  .lab-hero .cmp{opacity:0;animation:cmp 5.25s ease-in-out infinite}
+  @keyframes cmp{0%,100%{opacity:0}18%{opacity:.85}40%{opacity:0}}
+  .lab-hero .pad{opacity:0;animation:pad 6.6s ease-in-out infinite}
+  @keyframes pad{0%,100%{opacity:0}12%{opacity:.9}30%{opacity:0}}
+  .lab-hero .pin1{opacity:0;animation:pin1 4.4s ease-in-out infinite 1.5s}
+  @keyframes pin1{0%,100%{opacity:0}30%{opacity:.9}60%{opacity:0}}
+  .lab-hero .fire{stroke-dasharray:6 200;opacity:0;animation:fire 6.6s linear infinite}
+  @keyframes fire{0%{stroke-dashoffset:6;opacity:0}2%{opacity:.9}21%{stroke-dashoffset:-100;opacity:.9}23%,100%{stroke-dashoffset:-100;opacity:0}}
+  .lab-hero .ntw{opacity:0;animation:ntw 6.6s ease-in-out infinite}
+  @keyframes ntw{0%,100%{opacity:0}6%{opacity:.85}15%{opacity:0}}
+  @media (prefers-reduced-motion: reduce){ .lab-hero .amb{display:none} }
+
+  /* NN flash: only the edges/nodes picked for this pass are visible */
+  .lab-hero .nn-lit line,.lab-hero .nn-lit-node circle{opacity:0}
+  .lab-hero .nn-lit line.on,.lab-hero .nn-lit-node circle.on{opacity:1}
+
+  /* agent artifact generation: synced to the 8 s pulse loop */
+  .lab-hero .burst{transform-box:fill-box;transform-origin:center;opacity:0;animation:burst 8s ease-out infinite}
+  @keyframes burst{0%,30%{transform:scale(.3);opacity:0}33%{transform:scale(1.4);opacity:1}40%{transform:scale(.6);opacity:0}100%{opacity:0}}
+  .lab-hero .art{opacity:0;animation:8s cubic-bezier(.2,.8,.2,1) infinite}
+  .lab-hero .art-doc{transform-origin:1116px 65px;animation-name:artDoc}
+  .lab-hero .art-chart{transform-origin:1149px 66px;animation-name:artChart}
+  @keyframes artDoc{0%,31%{transform:translate(-8px,100px) scale(.3);opacity:0}34%{opacity:1}44%{transform:none}86%{transform:none;opacity:1}92%,100%{transform:none;opacity:0}}
+  @keyframes artChart{0%,33%{transform:translate(-29px,98px) scale(.3);opacity:0}36%{opacity:1}46%{transform:none}86%{transform:none;opacity:1}92%,100%{transform:none;opacity:0}}
+  @media (prefers-reduced-motion: reduce){ .lab-hero .art{opacity:1} }
+
+  /* chat typing: characters / word chunks appear in sequence, all reset together */
+  .lab-hero .msg{animation:msgFade 8s linear infinite}
+  @keyframes msgFade{0%,86%{opacity:1}92%,100%{opacity:0}}
+  .lab-hero .ty{fill-opacity:0}
+  .lab-hero .t5{animation:t5 8s linear infinite 0.040s}
+  @keyframes t5{0%,91.48%{fill-opacity:1}91.50%,100%{fill-opacity:0}}
+  .lab-hero .t10{animation:t10 8s linear infinite 0.083s}
+  @keyframes t10{0%,90.94%{fill-opacity:1}90.96%,100%{fill-opacity:0}}
+  .lab-hero .t16{animation:t16 8s linear infinite 0.127s}
+  @keyframes t16{0%,90.40%{fill-opacity:1}90.42%,100%{fill-opacity:0}}
+  .lab-hero .t21{animation:t21 8s linear infinite 0.170s}
+  @keyframes t21{0%,89.86%{fill-opacity:1}89.88%,100%{fill-opacity:0}}
+  .lab-hero .t27{animation:t27 8s linear infinite 0.213s}
+  @keyframes t27{0%,89.31%{fill-opacity:1}89.33%,100%{fill-opacity:0}}
+  .lab-hero .t32{animation:t32 8s linear infinite 0.257s}
+  @keyframes t32{0%,88.77%{fill-opacity:1}88.79%,100%{fill-opacity:0}}
+  .lab-hero .t38{animation:t38 8s linear infinite 0.300s}
+  @keyframes t38{0%,88.23%{fill-opacity:1}88.25%,100%{fill-opacity:0}}
+  .lab-hero .t43{animation:t43 8s linear infinite 0.343s}
+  @keyframes t43{0%,87.69%{fill-opacity:1}87.71%,100%{fill-opacity:0}}
+  .lab-hero .t48{animation:t48 8s linear infinite 0.387s}
+  @keyframes t48{0%,87.15%{fill-opacity:1}87.17%,100%{fill-opacity:0}}
+  .lab-hero .t54{animation:t54 8s linear infinite 0.430s}
+  @keyframes t54{0%,86.61%{fill-opacity:1}86.62%,100%{fill-opacity:0}}
+  .lab-hero .t59{animation:t59 8s linear infinite 0.473s}
+  @keyframes t59{0%,86.06%{fill-opacity:1}86.08%,100%{fill-opacity:0}}
+  .lab-hero .t65{animation:t65 8s linear infinite 0.517s}
+  @keyframes t65{0%,85.52%{fill-opacity:1}85.54%,100%{fill-opacity:0}}
+  .lab-hero .t70{animation:t70 8s linear infinite 0.560s}
+  @keyframes t70{0%,84.98%{fill-opacity:1}85.00%,100%{fill-opacity:0}}
+  .lab-hero .t90{animation:t90 8s linear infinite 0.720s}
+  @keyframes t90{0%,82.98%{fill-opacity:1}83.00%,100%{fill-opacity:0}}
+  .lab-hero .t94{animation:t94 8s linear infinite 0.755s}
+  @keyframes t94{0%,82.54%{fill-opacity:1}82.56%,100%{fill-opacity:0}}
+  .lab-hero .t99{animation:t99 8s linear infinite 0.790s}
+  @keyframes t99{0%,82.11%{fill-opacity:1}82.12%,100%{fill-opacity:0}}
+  .lab-hero .t103{animation:t103 8s linear infinite 0.825s}
+  @keyframes t103{0%,81.67%{fill-opacity:1}81.69%,100%{fill-opacity:0}}
+  .lab-hero .t108{animation:t108 8s linear infinite 0.860s}
+  @keyframes t108{0%,81.23%{fill-opacity:1}81.25%,100%{fill-opacity:0}}
+  .lab-hero .t112{animation:t112 8s linear infinite 0.895s}
+  @keyframes t112{0%,80.79%{fill-opacity:1}80.81%,100%{fill-opacity:0}}
+  .lab-hero .t116{animation:t116 8s linear infinite 0.930s}
+  @keyframes t116{0%,80.36%{fill-opacity:1}80.38%,100%{fill-opacity:0}}
+  .lab-hero .t121{animation:t121 8s linear infinite 0.965s}
+  @keyframes t121{0%,79.92%{fill-opacity:1}79.94%,100%{fill-opacity:0}}
+  .lab-hero .t125{animation:t125 8s linear infinite 1.000s}
+  @keyframes t125{0%,79.48%{fill-opacity:1}79.50%,100%{fill-opacity:0}}
+  .lab-hero .t129{animation:t129 8s linear infinite 1.035s}
+  @keyframes t129{0%,79.04%{fill-opacity:1}79.06%,100%{fill-opacity:0}}
+  .lab-hero .t134{animation:t134 8s linear infinite 1.070s}
+  @keyframes t134{0%,78.61%{fill-opacity:1}78.62%,100%{fill-opacity:0}}
+  .lab-hero .t138{animation:t138 8s linear infinite 1.105s}
+  @keyframes t138{0%,78.17%{fill-opacity:1}78.19%,100%{fill-opacity:0}}
+  .lab-hero .t142{animation:t142 8s linear infinite 1.140s}
+  @keyframes t142{0%,77.73%{fill-opacity:1}77.75%,100%{fill-opacity:0}}
+  .lab-hero .t147{animation:t147 8s linear infinite 1.175s}
+  @keyframes t147{0%,77.29%{fill-opacity:1}77.31%,100%{fill-opacity:0}}
+  .lab-hero .t151{animation:t151 8s linear infinite 1.210s}
+  @keyframes t151{0%,76.86%{fill-opacity:1}76.88%,100%{fill-opacity:0}}
+  .lab-hero .t156{animation:t156 8s linear infinite 1.245s}
+  @keyframes t156{0%,76.42%{fill-opacity:1}76.44%,100%{fill-opacity:0}}
+  .lab-hero .t160{animation:t160 8s linear infinite 1.280s}
+  @keyframes t160{0%,75.98%{fill-opacity:1}76.00%,100%{fill-opacity:0}}
+  .lab-hero .t170{animation:t170 8s linear infinite 1.360s}
+  @keyframes t170{0%,74.98%{fill-opacity:1}75.00%,100%{fill-opacity:0}}
+  .lab-hero .t181{animation:t181 8s linear infinite 1.450s}
+  @keyframes t181{0%,73.86%{fill-opacity:1}73.88%,100%{fill-opacity:0}}
+  .lab-hero .t192{animation:t192 8s linear infinite 1.540s}
+  @keyframes t192{0%,72.73%{fill-opacity:1}72.75%,100%{fill-opacity:0}}
+  .lab-hero .t204{animation:t204 8s linear infinite 1.630s}
+  @keyframes t204{0%,71.61%{fill-opacity:1}71.62%,100%{fill-opacity:0}}
+  .lab-hero .t215{animation:t215 8s linear infinite 1.720s}
+  @keyframes t215{0%,70.48%{fill-opacity:1}70.50%,100%{fill-opacity:0}}
+  .lab-hero .t220{animation:t220 8s linear infinite 1.760s}
+  @keyframes t220{0%,69.98%{fill-opacity:1}70.00%,100%{fill-opacity:0}}
+  .lab-hero .t230{animation:t230 8s linear infinite 1.840s}
+  @keyframes t230{0%,68.98%{fill-opacity:1}69.00%,100%{fill-opacity:0}}
+  .lab-hero .t240{animation:t240 8s linear infinite 1.920s}
+  @keyframes t240{0%,67.98%{fill-opacity:1}68.00%,100%{fill-opacity:0}}
+  .lab-hero .t250{animation:t250 8s linear infinite 2.000s}
+  @keyframes t250{0%,66.98%{fill-opacity:1}67.00%,100%{fill-opacity:0}}
+  .lab-hero .t260{animation:t260 8s linear infinite 2.080s}
+  @keyframes t260{0%,65.98%{fill-opacity:1}66.00%,100%{fill-opacity:0}}
+  .lab-hero .t265{animation:t265 8s linear infinite 2.120s}
+  @keyframes t265{0%,65.48%{fill-opacity:1}65.50%,100%{fill-opacity:0}}
+  .lab-hero .t267{animation:t267 8s linear infinite 2.136s}
+  @keyframes t267{0%,65.28%{fill-opacity:1}65.30%,100%{fill-opacity:0}}
+  .lab-hero .t269{animation:t269 8s linear infinite 2.153s}
+  @keyframes t269{0%,65.07%{fill-opacity:1}65.09%,100%{fill-opacity:0}}
+  .lab-hero .t271{animation:t271 8s linear infinite 2.169s}
+  @keyframes t271{0%,64.87%{fill-opacity:1}64.89%,100%{fill-opacity:0}}
+  .lab-hero .t273{animation:t273 8s linear infinite 2.185s}
+  @keyframes t273{0%,64.66%{fill-opacity:1}64.68%,100%{fill-opacity:0}}
+  .lab-hero .t275{animation:t275 8s linear infinite 2.202s}
+  @keyframes t275{0%,64.46%{fill-opacity:1}64.48%,100%{fill-opacity:0}}
+  .lab-hero .t277{animation:t277 8s linear infinite 2.218s}
+  @keyframes t277{0%,64.25%{fill-opacity:1}64.27%,100%{fill-opacity:0}}
+  .lab-hero .t279{animation:t279 8s linear infinite 2.235s}
+  @keyframes t279{0%,64.05%{fill-opacity:1}64.07%,100%{fill-opacity:0}}
+  .lab-hero .t281{animation:t281 8s linear infinite 2.251s}
+  @keyframes t281{0%,63.84%{fill-opacity:1}63.86%,100%{fill-opacity:0}}
+  .lab-hero .t283{animation:t283 8s linear infinite 2.267s}
+  @keyframes t283{0%,63.64%{fill-opacity:1}63.66%,100%{fill-opacity:0}}
+  .lab-hero .t285{animation:t285 8s linear infinite 2.284s}
+  @keyframes t285{0%,63.43%{fill-opacity:1}63.45%,100%{fill-opacity:0}}
+  .lab-hero .t288{animation:t288 8s linear infinite 2.300s}
+  @keyframes t288{0%,63.23%{fill-opacity:1}63.25%,100%{fill-opacity:0}}
+  .lab-hero .t290{animation:t290 8s linear infinite 2.316s}
+  @keyframes t290{0%,63.03%{fill-opacity:1}63.05%,100%{fill-opacity:0}}
+  .lab-hero .t292{animation:t292 8s linear infinite 2.333s}
+  @keyframes t292{0%,62.82%{fill-opacity:1}62.84%,100%{fill-opacity:0}}
+  .lab-hero .t294{animation:t294 8s linear infinite 2.349s}
+  @keyframes t294{0%,62.62%{fill-opacity:1}62.64%,100%{fill-opacity:0}}
+  .lab-hero .t296{animation:t296 8s linear infinite 2.365s}
+  @keyframes t296{0%,62.41%{fill-opacity:1}62.43%,100%{fill-opacity:0}}
+  .lab-hero .t298{animation:t298 8s linear infinite 2.382s}
+  @keyframes t298{0%,62.21%{fill-opacity:1}62.23%,100%{fill-opacity:0}}
+  .lab-hero .t300{animation:t300 8s linear infinite 2.398s}
+  @keyframes t300{0%,62.00%{fill-opacity:1}62.02%,100%{fill-opacity:0}}
+  .lab-hero .t302{animation:t302 8s linear infinite 2.415s}
+  @keyframes t302{0%,61.80%{fill-opacity:1}61.82%,100%{fill-opacity:0}}
+  .lab-hero .t304{animation:t304 8s linear infinite 2.431s}
+  @keyframes t304{0%,61.59%{fill-opacity:1}61.61%,100%{fill-opacity:0}}
+  .lab-hero .t306{animation:t306 8s linear infinite 2.447s}
+  @keyframes t306{0%,61.39%{fill-opacity:1}61.41%,100%{fill-opacity:0}}
+  .lab-hero .t308{animation:t308 8s linear infinite 2.464s}
+  @keyframes t308{0%,61.18%{fill-opacity:1}61.20%,100%{fill-opacity:0}}
+  .lab-hero .t310{animation:t310 8s linear infinite 2.480s}
+  @keyframes t310{0%,60.98%{fill-opacity:1}61.00%,100%{fill-opacity:0}}
+  @media (prefers-reduced-motion: reduce){ .lab-hero .ty{fill-opacity:1} }
+  .lab-hero .stages{position:relative;margin-top:14px;border-top:1px solid var(--line);height:46px}
+  .lab-hero .stage{
+    position:absolute;top:13px;transform:translateX(-50%);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--mut);
+    white-space:nowrap;text-align:center;
+  }
+  .lab-hero .stage i{
+    position:absolute;top:-16px;left:50%;margin-left:-2.5px;
+    width:5px;height:5px;border-radius:50%;
+    background:var(--stage-c);box-shadow:0 0 8px var(--stage-c);
+  }
+  .lab-hero .stage:nth-child(1){--stage-c:#0FB0A0}
+  .lab-hero .stage:nth-child(2){--stage-c:#0FA3B8}
+  .lab-hero .stage:nth-child(3){--stage-c:#2F80ED}
+  .lab-hero .stage:nth-child(4){--stage-c:#4F6AD6}
+  .lab-hero .stage:nth-child(5){--stage-c:#5B45E6}
+
+@media (max-width:900px){
+    .lab-hero .stages{height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;padding-top:10px}
+    .lab-hero .stage{position:static;transform:none}
+    .lab-hero .stage i{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+    .lab-hero .wave-pulse{stroke-dasharray:none;stroke-dashoffset:0;opacity:.85}
+    .lab-hero .wave-pulse.echo{display:none}
+}

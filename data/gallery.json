@@ -1,0 +1,5 @@
+[
+  { "title": "(예시) 연구실 워크숍", "date": "2026-11-20", "description": "한 해 연구를 돌아보고 내년 계획을 세웠습니다.", "images": ["/assets/uploads/sample-1.jpg", "/assets/uploads/sample-2.jpg", "/assets/uploads/sample-3.jpg"] },
+  { "title": "(예시) 학회 발표", "date": "2026-10-15", "description": "연구 결과를 포스터로 발표했습니다.", "images": ["/assets/uploads/sample-4.jpg"] },
+  { "title": "(예시) 연구실 개소", "date": "2026-03-02", "description": "BAT Lab이 문을 열었습니다.", "images": ["/assets/uploads/sample-5.jpg", "/assets/uploads/sample-6.jpg"] }
+]
